@@ -1,0 +1,3 @@
+config:
+  # Desactiva el límite de longitud de línea (80 columnas)
+  MD013: false

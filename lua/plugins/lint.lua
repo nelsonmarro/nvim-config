@@ -18,6 +18,11 @@ return {
       -- or add custom linters.
       ---@type table<string,table>
       linters = {
+        -- Config global de markdownlint (desactiva MD013/line-length).
+        -- Un .markdownlint-cli2.yaml dentro de un proyecto sigue teniendo prioridad.
+        ["markdownlint-cli2"] = {
+          args = { "--config", vim.fn.stdpath("config") .. "/.markdownlint-cli2.yaml", "-" },
+        },
         -- -- Example of using selene only when a selene.toml file is present
         -- selene = {
         --   -- `condition` is another LazyVim extension that allows you to
