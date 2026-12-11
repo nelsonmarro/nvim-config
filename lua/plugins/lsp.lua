@@ -95,7 +95,10 @@ return {
         html = {
           filetypes = { "html", "templ", "razor", "cshtml" },
         },
-        htmx = {},
+        htmx = {
+          -- htmx-lsp vuelca cada mensaje en stderr e infla lsp.log (llegó a ~190 MB).
+          cmd = { "sh", "-c", "exec htmx-lsp 2>/dev/null" },
+        },
         emmet_language_server = {
           cmd = { "emmet-language-server", "--stdio" },
           filetypes = {
@@ -178,12 +181,6 @@ return {
         sqlfluff = function()
           -- disable tsserver
           return true
-        end,
-        clangd = function(_, opts_clangd)
-          opts_clangd.on_attach = function(client, _)
-            require("clangd_extensions.inlay_hints").setup_autocmd()
-            require("clangd_extensions.inlay_hints").set_inlay_hints()
-          end
         end,
         csharp_ls = function(_, opts_csharp)
           opts_csharp.handlers = {

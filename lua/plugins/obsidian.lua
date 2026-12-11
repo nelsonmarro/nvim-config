@@ -3,6 +3,11 @@ return {
   version = "*", -- recommended, use latest release instead of latest commit
   lazy = true,
   ft = "markdown",
+  -- Solo se carga si el vault existe; si no, obsidian.nvim lanza FileNotFoundError
+  -- al abrir cualquier archivo markdown.
+  cond = function()
+    return vim.uv.fs_stat(vim.fn.expand("~/Documents/notes")) ~= nil
+  end,
   -- Replace the above line with this if you only want to load obsidian.nvim for markdown files in your vault:
   -- event = {
   --   -- If you want to use the home shortcut '~' here you need to call 'vim.fn.expand'.

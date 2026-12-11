@@ -7,8 +7,17 @@ return {
     ---@module 'render-markdown'
     ---@type render.md.UserConfig
     config = function()
-      require("obsidian").get_client().opts.ui.enable = false
-      vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_get_namespaces()["ObsidianUI"], 0, -1)
+      -- Si obsidian.nvim está activo, apaga su UI para que no choque con render-markdown.
+      local ok, client = pcall(function()
+        return require("obsidian").get_client()
+      end)
+      if ok and client then
+        client.opts.ui.enable = false
+        local ns = vim.api.nvim_get_namespaces()["ObsidianUI"]
+        if ns then
+          vim.api.nvim_buf_clear_namespace(0, ns, 0, -1)
+        end
+      end
       require("render-markdown").setup({})
     end,
   },
