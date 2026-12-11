@@ -23,7 +23,7 @@
   "crates.nvim": { "branch": "main", "commit": "7039bc1d130e424232a7aa64ceddb170a154ff5b" },
   "csharpls-extended-lsp.nvim": { "branch": "master", "commit": "ed20a88af5774319c7eafc7faa45c9fde7314b4e" },
   "dial.nvim": { "branch": "master", "commit": "f2634758455cfa52a8acea6f142dcd6271a1bf57" },
-  "easy-dotnet.nvim": { "branch": "main", "commit": "775a0771b041a327b91bd032409d72c51964ef12" },
+  "easy-dotnet.nvim": { "branch": "main", "commit": "49435833e0f675171dc5b791be5e13040e68fd4f" },
   "elixir-tools.nvim": { "branch": "main", "commit": "b51b48edc668924a6b2f6610f9a0aff34741d20e" },
   "flash.nvim": { "branch": "main", "commit": "5f0f270fdc7c5b0c21d903ee85b9cb06f2ac636a" },
   "friendly-snippets": { "branch": "main", "commit": "7a1c9f7897a4eb078b157a04c7af81e5869215b1" },
